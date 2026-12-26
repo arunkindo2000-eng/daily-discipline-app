@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="Your daily discipline routine and habit tracker.">
 <link rel="manifest" href="manifest.webmanifest">
 <title>My Daily Discipline</title>
@@ -52,6 +54,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 25px}
       <button class="primary" id="todayBtn">Today</button>
       <button class="secondary" id="resetBtn">Reset today's checklist</button>
     </div>
+  </section>
+  <section class="card" id="installCard" style="display:none">
+    <h2>Install My App</h2>
+    <p class="small">Install My Daily Discipline on your phone for an app-like experience.</p>
+    <button class="primary" id="installBtn">Install App</button>
   </section>
   <section class="card">
     <h2>Weekly Reminder</h2>
@@ -109,7 +116,24 @@ function render(){
 function save(){localStorage.setItem(todayKey(),JSON.stringify(checked))}
 document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("Reset today's checklist?")){checked=[];save();render()}});
 document.getElementById("todayBtn").addEventListener("click",()=>{checked=JSON.parse(localStorage.getItem(todayKey())||"[]");render()});
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+let installPrompt = null;
+const installCard = document.getElementById("installCard");
+const installBtn = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  installCard.style.display = "block";
+});
+installBtn.addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installCard.style.display = "none";
+});
 render();
 </script>
 </body>

@@ -1,14 +1,17 @@
-MY DAILY DISCIPLINE APP
+UPDATED INSTALLABLE PWA PACKAGE
 
-Files:
-- index.html: the app
-- manifest.webmanifest and sw.js: installable PWA support
+Upload ALL five files to the root of the GitHub repository:
+- index.html
+- manifest.webmanifest
+- sw.js
+- icon-192.png
+- icon-512.png
 
-To use:
-1. Extract this ZIP.
-2. Open index.html in a browser for a basic local preview.
-3. For Android "Install app" / "Add to Home screen" support, upload the extracted files to a website using HTTPS (for example, a GitHub Pages repository).
-4. Open the HTTPS website in Chrome on Android, tap the three-dot menu, then "Install app" or "Add to Home screen".
+After upload:
+1. Wait for GitHub Pages deployment to finish.
+2. Open the website in Chrome over HTTPS.
+3. Refresh the page.
+4. If Chrome still shows only a shortcut, open Chrome > Settings > Site settings > All sites > your GitHub Pages site > Clear & reset, then revisit it.
+5. Check Chrome's three-dot menu for Install app. Availability depends on Chrome's PWA checks and version.
 
-The app saves daily checkmarks in the browser on that device. It automatically starts a new checklist on a new calendar day.
-Routine included: 4:00 AM wake-up, 7:00 AM–4:00 PM job, 30-minute commute, evening skill/project time, 8:30 PM sleep.
+Note: This is an installable Progressive Web App (PWA), not a Play Store APK.
