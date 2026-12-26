@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Your daily discipline routine and habit tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>My Daily Discipline</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#667085;--line:#e7eaf0;--green:#16834a;--navy:#101827}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:25px 18px 28px;border-radius:0 0 25px 25px}
+.wrap{max-width:720px;margin:auto;padding:0 15px}
+.eyebrow{font-size:12px;letter-spacing:1.5px;opacity:.75;font-weight:700}
+h1{font-size:28px;margin:7px 0 5px}.sub{opacity:.8;font-size:14px}
+main{padding:18px 0 40px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:15px;box-shadow:0 3px 14px #18243a08}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.progress-number{font-size:30px;font-weight:800;color:var(--green)}
+.track{height:11px;background:#edf0f3;border-radius:20px;overflow:hidden;margin:12px 0 8px}
+.fill{height:100%;width:0;background:var(--green);border-radius:20px;transition:width .2s}
+.small{font-size:13px;color:var(--muted)}
+h2{font-size:19px;margin:0 0 14px}
+.task{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}.task input{width:23px;height:23px;accent-color:var(--green);flex:none}
+.task-text{flex:1}.time{font-size:12px;color:var(--muted);font-weight:650}.name{font-size:16px;font-weight:650;margin-top:2px}
+.task.done .name{text-decoration:line-through;color:#8b93a1}
+button{border:0;border-radius:12px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--navy);color:white}.secondary{background:#f0f2f5;color:var(--ink)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.note{background:#f0f8f3;border:1px solid #d7ecdf;padding:13px;border-radius:14px;font-size:14px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 25px}
+@media(min-width:600px){header{padding-top:32px}h1{font-size:34px}.card{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">30 DAYS • CONSISTENCY CHALLENGE</div>
+  <h1>My Daily Discipline</h1>
+  <div class="sub">Small steps every day. Build a better life.</div>
+</div></header>
+<main class="wrap">
+  <section class="card">
+    <div class="row"><strong>Today's Habit Tracker</strong><div class="progress-number" id="percent">0%</div></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="small" id="count">0 of 13 habits completed</div>
+  </section>
+  <section class="card">
+    <h2>✅ Daily Routine</h2>
+    <div id="tasks"></div>
+    <div class="actions">
+      <button class="primary" id="todayBtn">Today</button>
+      <button class="secondary" id="resetBtn">Reset today's checklist</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Weekly Reminder</h2>
+    <div class="note"><b>Tuesday / Weekly off:</b> Recovery, meal preparation, personal projects, family time and planning for the next week. Keep sleep and exercise balanced.</div>
+  </section>
+  <section class="card">
+    <h2>My 5 Discipline Rules</h2>
+    <div class="small" style="line-height:1.9">
+      1. Wake up on time and make your bed.<br>
+      2. Eat properly and stay hydrated.<br>
+      3. Focus on your job during work hours.<br>
+      4. Learn one useful skill every day.<br>
+      5. Protect your sleep; consistency matters more than perfection.
+    </div>
+  </section>
+  <footer>Progress is saved on this device. Your routine: Job 7:00 AM – 4:00 PM.</footer>
+</main>
+<script>
+const tasks=[
+ ["4:00 AM","Wake up, drink water & make bed"],
+ ["4:20 AM","Morning exercise / stretching"],
+ ["4:50 AM","Healthy breakfast"],
+ ["5:15 AM","English practice & reading"],
+ ["5:45 AM","Gym / strength training"],
+ ["6:15 AM","Bath, get ready & pack lunch"],
+ ["6:30 AM","Leave for work (30-minute commute)"],
+ ["7:00 AM – 4:00 PM","JOB: focus on work; take meal and water breaks"],
+ ["4:00 PM – 4:30 PM","Travel home"],
+ ["4:30 PM","Healthy meal & relax"],
+ ["5:00 PM","Career skills: Python / SQL / Excel"],
+ ["6:00 PM","TalkToSmile / content creation"],
+ ["7:00 PM – 8:00 PM","Dinner, family time & plan tomorrow"],
+ ["8:00 PM","Wind down; keep phone away"],
+ ["8:30 PM","Sleep"]
+];
+const todayKey=()=>{const d=new Date();return `discipline-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+let checked=JSON.parse(localStorage.getItem(todayKey())||"[]");
+const root=document.getElementById("tasks");
+function render(){
+ root.innerHTML="";
+ tasks.forEach((t,i)=>{
+  const label=document.createElement("label");label.className="task"+(checked.includes(i)?" done":"");
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=checked.includes(i);
+  cb.addEventListener("change",()=>{checked=cb.checked?[...checked,i]:checked.filter(x=>x!==i);save();render()});
+  const txt=document.createElement("div");txt.className="task-text";
+  const time=document.createElement("div");time.className="time";time.textContent=t[0];
+  const name=document.createElement("div");name.className="name";name.textContent=t[1];
+  txt.append(time,name);label.append(cb,txt);root.append(label);
+ });
+ const p=Math.round(checked.length/tasks.length*100);
+ document.getElementById("percent").textContent=p+"%";
+ document.getElementById("fill").style.width=p+"%";
+ document.getElementById("count").textContent=`${checked.length} of ${tasks.length} habits completed`;
+}
+function save(){localStorage.setItem(todayKey(),JSON.stringify(checked))}
+document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("Reset today's checklist?")){checked=[];save();render()}});
+document.getElementById("todayBtn").addEventListener("click",()=>{checked=JSON.parse(localStorage.getItem(todayKey())||"[]");render()});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body>
+</html>
